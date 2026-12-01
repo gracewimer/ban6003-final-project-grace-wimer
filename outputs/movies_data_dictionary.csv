@@ -1,0 +1,33 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique movie ID,MovieLens,Original column,None identified
+tmdbId,int64,TMDB movie ID,TMDB,Original column,None identified
+imdb_id,str,IMDb movie ID,IMDb,Original column,None identified
+title,str,Movie title,TMDB,Original column,None identified
+original_title,str,Original movie title,TMDB,Original column,None identified
+original_language,str,Original language of the movie,TMDB,Original column,None identified
+release_date,str,Movie release date,TMDB,Original column,None identified
+runtime,float64,Length of the movie in minutes,TMDB,Original column,4 movies have a runtime of 0
+budget,int64,Movie production budget,TMDB,Original column,"4,443 movies have a budget of 0"
+revenue,float64,Total movie revenue,TMDB,Original column,"4,322 movies have a revenue of 0"
+popularity,float64,Movie popularity score,TMDB,Original column,None identified
+vote_average,float64,TMDB average rating,TMDB,Original column,None identified
+vote_count,float64,Number of TMDB votes,TMDB,Original column,None identified
+genres,str,Movie genres,TMDB,Original column,None identified
+production_companies,str,Movie production companies,TMDB,Original column,None identified
+production_countries,str,Countries where the movie was produced,TMDB,Original column,None identified
+adult,bool,Indicates whether the movie is adult content,TMDB,Original column,None identified
+status,str,Movie release status,TMDB,Original column,2 missing values
+genres_list,str,Genres separated into a list,Calculated from genres,Genres separated into a list,35 missing values
+primary_genre,str,Main genre of the movie,Calculated from genres,Selected primary genre,35 missing values
+release_year,int64,Year the movie was released,TMDB,Extracted from release date,None identified
+user_rating_mean,float64,Average user rating,MovieLens ratings,Average ratings grouped by movieId,57 movies with no user ratings
+user_rating_count,float64,Number of user ratings,MovieLens ratings,Count of ratings grouped by movieId,57 movies with no user ratings
+user_rating_std,float64,Variation in user ratings,MovieLens ratings,Standard deviation grouped by movieId,"3,099 missing values"
+first_rating_date,datetime64[us],Date of first user rating,MovieLens ratings,Earliest rating date,57 movies with no user ratings
+last_rating_date,datetime64[us],Date of last user rating,MovieLens ratings,Latest rating date,57 movies with no user ratings
+director,str,Movie director,Credits,Extracted from credits,None identified
+top_cast,str,Main cast members,Credits,Extracted from credits,None identified
+keywords_list,str,Movie keywords,Keywords,Separated keywords into a list,761 missing values
+has_revenue,Int64,Indicates whether revenue is reported,Calculated,Created based on revenue availability,None identified
+rating_target_eligible,bool,Indicates whether the movie meets rating requirements,Calculated,Created based on minimum rating requirements,"7,782 movies are not eligible"
+high_user_rating,Int64,Indicates whether the movie has a high user rating,Calculated,Created based on average user rating,Only defined for eligible movies
