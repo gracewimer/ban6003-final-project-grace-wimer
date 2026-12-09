@@ -1,6 +1,9 @@
 #BAN 6003 FInal Project: Movies and Audience Ratings
+
 #Grace Wimer
+
 #BAN 6003-ON1
+
 #December 8th 2026
 
 #Executive summary
